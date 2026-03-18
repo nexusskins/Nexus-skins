@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Skin - Em Manutenção</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Imagem de fundo - Arquivo local */
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('22feca1c6a498c6d0ec0cedb7a06b18d.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: brightness(0.7);
+            animation: slowZoom 25s infinite alternate ease-in-out;
+        }
+
+        /* Overlay escuro neutro */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.75) 0%, rgba(30, 30, 30, 0.85) 100%);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            overflow-y: auto;
+        }
+
+        .logo-container {
+            margin-bottom: 1.5rem;
+            animation: slideDown 1s ease-out;
+        }
+
+        /* Ícone de Dragão - SEM ANIMAÇÃO */
+        .dragon-main-icon {
+            font-size: 5rem;
+            color: white;
+            margin-bottom: 0.5rem;
+            opacity: 0.95;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+            /* Animação removida completamente */
+        }
+
+        .dragon-main-icon i {
+            transform: scaleX(-1); /* Espelha o dragão para a esquerda */
+        }
+
+        .logo-container h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+            padding-bottom: 10px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .logo-container span {
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+            color: rgba(255, 255, 255, 0.8);
+            display: block;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        .maintenance-icon {
+            font-size: 2.5rem;
+            color: white;
+            margin: 0.5rem 0 1.5rem;
+            opacity: 0.8;
+            animation: gentlePulse 3s infinite;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            animation: slideUp 1s ease-out 0.3s both;
+            letter-spacing: 2px;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .message-box {
+            max-width: 800px;
+            margin: 1rem 0;
+            animation: slideUp 1s ease-out 0.6s both;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            padding: 30px 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: left;
+        }
+
+        .message-box p {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 300;
+        }
+
+        .message-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .message-box strong {
+            font-weight: 600;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .highlight {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-left: 4px solid white;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .footer-note {
+            margin-top: 2.5rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            animation: slideUp 1s ease-out 1.2s both;
+            letter-spacing: 1px;
+        }
+
+        .status-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 1s ease-out 1.5s both;
+        }
+
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: gentlePulse 2s infinite;
+        }
+
+        .status-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-item i {
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 60%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            animation: progressMove 4s infinite ease-in-out;
+        }
+
+        /* Dragon decorativo grande ao fundo - MANTIDO COM ANIMAÇÃO SUTIL */
+        .dragon-background {
+            position: fixed;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0.05;
+            font-size: 15rem;
+            color: white;
+            bottom: -50px;
+            right: -50px;
+            transform: rotate(-15deg);
+            animation: dragonAppear 2s ease-out;
+        }
+
+        /* Keyframes suaves */
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.4; }
+        }
+
+        @keyframes progressMove {
+            0% { width: 40%; opacity: 0.3; }
+            50% { width: 80%; opacity: 0.8; }
+            100% { width: 40%; opacity: 0.3; }
+        }
+
+        @keyframes dragonAppear {
+            from {
+                opacity: 0;
+                transform: rotate(-15deg) scale(0.8);
+            }
+            to {
+                opacity: 0.05;
+                transform: rotate(-15deg) scale(1);
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .dragon-main-icon {
+                font-size: 4rem;
+            }
+
+            .logo-container h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .message-box {
+                padding: 20px 25px;
+            }
+
+            .message-box p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .status-bar {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+                padding: 12px 20px;
+            }
+
+            .status-right {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .dragon-background {
+                font-size: 10rem;
+                bottom: -30px;
+                right: -30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dragon-main-icon {
+                font-size: 3.5rem;
+            }
+
+            .logo-container h1 {
+                font-size: 1.6rem;
+            }
+
+            .logo-container span {
+                letter-spacing: 4px;
+                font-size: 0.8rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .message-box {
+                padding: 15px 20px;
+            }
+
+            .dragon-background {
+                font-size: 7rem;
+                bottom: -20px;
+                right: -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Imagem de fundo -->
+    <div class="background"></div>
+    
+    <!-- Overlay escuro -->
+    <div class="overlay"></div>
+
+    <!-- Barra de progresso superior -->
+    <div class="progress-container">
+        <div class="progress-fill"></div>
+    </div>
+
+    <!-- Dragão decorativo grande ao fundo (mantido com animação sutil de aparecimento apenas) -->
+    <div class="dragon-background">
+        <i class="fas fa-dragon"></i>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="content">
+        <div class="logo-container">
+            <!-- Ícone de Dragão principal - SEM ANIMAÇÃO -->
+            <div class="dragon-main-icon">
+                <i class="fas fa-dragon"></i>
+            </div>
+            <h1>NEXUS SKIN</h1>
+            <span>USE A SKIN DOS SEUS SONHOS</span>
+        </div>
+
+        <div class="maintenance-icon">
+            <i class="fas fa-tools"></i>
+        </div>
+        
+        <h2>AVISO IMPORTANTE – MANUTENÇÃO EM ANDAMENTO</h2>
+        
+        <div class="message-box">
+            <p>Estamos passando por um período de manutenção completa em nosso sistema, com o objetivo de implementar melhorias significativas, corrigir falhas e trazer uma experiência muito mais estável, segura e aprimorada para todos os usuários.</p>
+            
+            <p>Neste momento, algumas funcionalidades podem estar indisponíveis ou apresentar instabilidades. Essa pausa é necessária para garantir que, quando retornarmos, tudo esteja funcionando com o máximo de desempenho e qualidade possível.</p>
+            
+            <div class="highlight">
+                <p><strong>Importante:</strong> Não há uma data definida para o término dessa manutenção. Estamos trabalhando continuamente, sem prazo fixo, priorizando a qualidade final em vez da pressa.</p>
+            </div>
+            
+            <p>Pedimos compreensão e paciência durante esse período. Assim que todas as melhorias forem concluídas, o sistema será restabelecido e comunicado oficialmente.</p>
+            
+            <p style="margin-top: 25px; text-align: right;"><strong>Agradecemos por continuar acompanhando e confiando em nosso projeto.</strong></p>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-dragon" style="margin-right: 8px; opacity: 0.5;"></i>
+            Nexus Skin - Renovação em andamento
+            <i class="fas fa-dragon" style="margin-left: 8px; opacity: 0.5; transform: scaleX(-1);"></i>
+        </div>
+    </div>
+
+    <!-- Barra de status inferior -->
+    <div class="status-bar">
+        <div class="status-left">
+            <span class="status-dot"></span>
+            <span><i class="fas fa-dragon" style="margin-right: 5px;"></i> Nexus Skin · Status: Manutenção</span>
+        </div>
+        
+        <div class="status-right">
+            <div class="status-item">
+                <i class="fas fa-tools"></i>
+                <span>Trabalhando sem prazo</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-clock"></i>
+                <span>Prioridade: Qualidade</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-dragon"></i>
+                <span>Renovação</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mensagem de console
+        console.log('🐉 Nexus Skin - Manutenção em andamento');
+        console.log('📢 Priorizando qualidade sem pressa');
+        console.log('🐲 Ícone: Dragão Font Awesome (sem animação)');
+    </script>
+</body>
+</html>
